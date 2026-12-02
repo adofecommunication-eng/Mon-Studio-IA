@@ -1,0 +1,378 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;font-weight:500;src:url(assets/Inter-Medium.otf)}
+@font-face{font-family:I;font-weight:600;src:url(assets/Inter-SemiBold.otf)}
+@font-face{font-family:I;font-weight:700;src:url(assets/Inter-Bold.otf)}
+@font-face{font-family:I;font-weight:800;src:url(assets/Inter-ExtraBold.otf)}
+@font-face{font-family:I;font-weight:900;src:url(assets/Inter-Black.otf)}
+@font-face{font-family:I;font-weight:800;font-style:italic;src:url(assets/Inter-ExtraBoldItalic.otf)}
+@font-face{font-family:I;font-weight:900;font-style:italic;src:url(assets/Inter-BlackItalic.otf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:I,sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.light{background:radial-gradient(ellipse 75% 45% at 50% 42%,#ffffff 0%,#f3f3f5 45%,#d4d4da 85%,#c4c4cb 100%)}
+.dark{background:radial-gradient(ellipse 90% 40% at 50% 78%,rgba(255,95,10,.28),rgba(0,0,0,0) 70%),#040404}
+.txt{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:64px;line-height:1.18;letter-spacing:-1.2px;color:#111}
+.dark .txt,.txt.w{color:#fff}
+.txt .ln{display:block}
+.txt span.wd{display:inline-block;white-space:pre}
+.o{color:#ff5a0a}
+.abs{position:absolute}
+.card{position:absolute;border-radius:48px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.28),0 10px 24px rgba(0,0,0,.18)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.pill{position:absolute;border-radius:999px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.og{background:linear-gradient(180deg,#ff7a12,#e02a02)}
+.price{position:absolute;left:90px;width:900px;height:440px;border-radius:52px;overflow:hidden;
+  background:linear-gradient(160deg,#1d1d1f,#0a0a0a 70%);border:2px solid rgba(255,255,255,.09);
+  box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,120,30,.08)}
+.price .lab{position:absolute;left:64px;top:56px;font-weight:700;font-size:46px;color:#bdbdc2;display:flex;align-items:center;gap:20px}
+.price .lab i{width:20px;height:20px;border-radius:50%;background:#ff5a0a;box-shadow:0 0 18px #ff5a0a}
+.price .num{position:absolute;left:58px;top:130px;font-weight:900;font-size:176px;letter-spacing:-6px;color:#fff;font-variant-numeric:tabular-nums}
+.price .cur{position:absolute;left:66px;top:338px;font-weight:800;font-size:50px;color:#ff6a14}
+.price .stripe{position:absolute;right:-40px;bottom:46px;width:330px;height:84px;transform:rotate(-14deg);border-radius:18px;
+  background:linear-gradient(90deg,#ff7a12,#e02a02);box-shadow:0 0 60px rgba(255,90,10,.55)}
+</style></head>
+<body><div id="stage">
+
+<!-- A + B : dark intro -->
+<div class="scene dark" id="sA">
+  <div class="abs" id="plate" style="left:140px;top:1180px;width:800px;height:300px;transform:perspective(900px) rotateX(68deg)">
+    <div class="abs" style="inset:0;border-radius:90px;border:4px solid rgba(255,110,20,.55);box-shadow:0 0 70px rgba(255,90,10,.45),inset 0 0 60px rgba(255,90,10,.25)"></div>
+    <div class="abs" style="inset:60px 120px;border-radius:60px;border:3px solid rgba(255,140,60,.75);box-shadow:0 0 40px rgba(255,100,20,.6)"></div>
+  </div>
+  <div class="abs" id="lcard" style="left:290px;top:760px;width:500px;height:500px;border-radius:120px;background:linear-gradient(160deg,#ffffff,#e9e9ee);
+     box-shadow:0 50px 120px rgba(255,90,10,.35),0 20px 40px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center">
+     <img src="assets/logo.png" style="width:400px">
+  </div>
+  <div class="txt" id="tA" style="top:430px"></div>
+  <div id="pills"></div>
+</div>
+
+<!-- C : car -->
+<div class="scene light" id="sC">
+  <div class="txt" id="tC1" style="top:330px"></div>
+  <div class="txt" id="tC2" style="top:300px"></div>
+  <div class="card" id="carCard" style="left:50px;top:760px;width:980px;height:684px"><img id="carImg" src="assets/car.jpg"></div>
+  <div id="chips"></div>
+  <div class="abs" id="b4x4" style="left:640px;top:1300px;width:390px;height:390px;border-radius:70px;background:linear-gradient(160deg,#222,#050505);
+     box-shadow:0 40px 80px rgba(0,0,0,.45);overflow:hidden">
+     <div style="position:absolute;left:44px;top:40px;font-weight:900;font-size:150px;letter-spacing:-6px;color:#fff">4x4</div>
+     <div style="position:absolute;left:50px;top:220px;font-weight:700;font-size:40px;color:#ff6a14">Tout-terrain</div>
+     <div style="position:absolute;right:-50px;bottom:34px;width:250px;height:64px;transform:rotate(-14deg);border-radius:14px;background:linear-gradient(90deg,#ff7a12,#e02a02);box-shadow:0 0 40px rgba(255,90,10,.6)"></div>
+  </div>
+</div>
+
+<!-- D : route -->
+<div class="scene light" id="sD">
+  <div class="txt" id="tD1" style="top:330px"></div>
+  <div class="txt" id="tD2" style="top:330px"></div>
+  <svg class="abs" id="route" width="1080" height="1920" style="left:0;top:0">
+    <path id="rpath" d="M150 1560 C 330 1300, 380 1180, 560 1120 S 840 900, 930 760" fill="none" stroke="#ff5a0a" stroke-width="10" stroke-linecap="round"/>
+    <circle id="rdot" r="18" fill="#ff5a0a"/>
+    <circle id="rdotg" r="40" fill="rgba(255,90,10,.25)"/>
+  </svg>
+  <div class="pill" id="pinA" style="height:96px;padding:0 40px;background:#111;color:#fff;font-weight:700;font-size:44px">Abidjan</div>
+  <div class="pill og" id="pinB" style="height:96px;padding:0 40px;color:#fff;font-weight:700;font-size:44px">Intérieur du pays</div>
+  <div class="card" id="offCard" style="left:70px;top:820px;width:940px;height:627px"><img id="offImg" src="assets/off1.jpg"></div>
+</div>
+
+<!-- E : toggle -->
+<div class="scene light" id="sE">
+  <div class="txt" id="tE1" style="top:400px"></div>
+  <div class="txt" id="tE2" style="top:400px"></div>
+  <div class="abs" id="tog" style="left:70px;top:930px;width:940px;height:200px;border-radius:100px;background:#fff;
+      box-shadow:0 30px 70px rgba(0,0,0,.18),inset 0 0 0 2px rgba(0,0,0,.05)">
+    <div class="abs og" id="knob" style="top:18px;left:18px;width:444px;height:164px;border-radius:84px;box-shadow:0 14px 30px rgba(230,60,5,.45)"></div>
+    <div class="abs" id="lAvec" style="left:18px;top:18px;width:444px;height:164px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px">Avec chauffeur</div>
+    <div class="abs" id="lSans" style="left:478px;top:18px;width:444px;height:164px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px">Sans chauffeur</div>
+  </div>
+  <svg class="abs" id="cursor" width="90" height="110" viewBox="0 0 24 30" style="left:0;top:0">
+    <path d="M2 2 L2 24 L8 18.5 L12 27 L15.5 25.5 L11.6 17.2 L19.5 17.2 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+  </svg>
+  <div class="abs" id="ripple" style="width:160px;height:160px;border-radius:50%;border:6px solid #ff5a0a"></div>
+  <div class="pill" id="okPill" style="left:0;top:1230px;height:100px;padding:0 44px;background:#111;color:#fff;font-weight:700;font-size:42px;gap:18px">
+     <span style="display:inline-flex;width:52px;height:52px;border-radius:50%;background:#ff5a0a;align-items:center;justify-content:center">
+       <svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+     Selon vos besoins
+  </div>
+</div>
+
+<!-- F/G : prices -->
+<div class="scene dark" id="sF">
+  <div class="abs" id="fBg" style="inset:-60px;background:url(assets/off2.jpg) center/cover;filter:blur(26px) brightness(.35) saturate(1.2)"></div>
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse 90% 45% at 50% 85%,rgba(255,95,10,.30),rgba(0,0,0,0) 70%),linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.2) 40%,rgba(0,0,0,.7))"></div>
+  <div class="pill og" id="zone" style="left:190px;top:330px;width:700px;height:140px;color:#fff;font-weight:900;font-style:italic;font-size:64px;letter-spacing:-1px;box-shadow:0 20px 60px rgba(255,80,10,.5)">DANS ABIDJAN</div>
+  <div class="price" id="p1" style="top:600px"><div class="lab"><i></i>Avec chauffeur</div><div class="num">0</div><div class="cur">FCFA / jour</div><div class="stripe"></div></div>
+  <div class="price" id="p2" style="top:1110px"><div class="lab"><i></i>Sans chauffeur</div><div class="num">0</div><div class="cur">FCFA / jour</div><div class="stripe"></div></div>
+</div>
+
+<!-- H : brand -->
+<div class="scene light" id="sH">
+  <div class="abs" id="hCard" style="left:140px;top:640px;width:800px;height:520px;border-radius:90px;background:linear-gradient(160deg,#fff,#efeff3);
+     box-shadow:0 50px 110px rgba(230,70,10,.28),0 16px 40px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center">
+     <img src="assets/logo.png" style="width:640px">
+  </div>
+  <div class="txt" id="tH" style="top:1330px"></div>
+</div>
+
+<!-- I : contact -->
+<div class="scene" id="sI" style="background:linear-gradient(180deg,#ff8a1f 0%,#f2520a 55%,#cf2300 100%)">
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse 70% 35% at 50% 40%,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)"></div>
+  <div class="pill" id="cPill" style="left:0;top:560px;height:130px;padding:0 64px;background:#fff;color:#e8400a;font-weight:800;font-size:58px;box-shadow:0 20px 50px rgba(120,20,0,.35)">Contactez-nous</div>
+  <div class="abs" id="phIcon" style="left:465px;top:800px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center">
+    <svg width="76" height="76" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+  </div>
+  <div class="abs" id="num1" style="left:0;right:0;top:1010px;text-align:center;font-weight:800;font-size:96px;color:#fff;letter-spacing:-1px"></div>
+  <div class="abs" id="num2" style="left:0;right:0;top:1140px;text-align:center;font-weight:900;font-size:138px;color:#fff;letter-spacing:-3px;white-space:nowrap"></div>
+  <div class="abs" id="uline" style="left:140px;top:1335px;width:800px;height:12px;border-radius:6px;background:#fff;transform-origin:left"></div>
+</div>
+
+<!-- J : end -->
+<div class="scene" id="sJ" style="background:radial-gradient(ellipse 80% 40% at 50% 50%,rgba(255,90,10,.18),rgba(0,0,0,0) 70%),#050505">
+  <div class="abs" id="jCard" style="left:240px;top:620px;width:600px;height:390px;border-radius:70px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 90px rgba(255,90,10,.35)">
+    <img src="assets/logo.png" style="width:480px"></div>
+  <div class="abs" id="jT1" style="left:0;right:0;top:1090px;text-align:center;font-weight:600;font-size:46px;color:#a9a9ae">Location de véhicules · Abidjan</div>
+  <div class="abs" id="jT2" style="left:0;right:0;top:1170px;text-align:center;font-weight:800;font-size:66px;color:#ff6a14">(+225) 07 08 49 69 01</div>
+</div>
+
+<!-- transition overlay -->
+<div class="abs" id="wipe" style="left:540px;top:960px;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;display:none"></div>
+<div class="abs" id="flash" style="inset:0;background:#fff;opacity:0;pointer-events:none"></div>
+</div>
+
+<script>
+const OFF=0.3;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const pr=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+
+// text builder: lines = [[ [word,time,orange?], ...], ...]
+function buildText(el,lines){
+  el.innerHTML='';
+  el._w=[];
+  lines.forEach(l=>{const ln=document.createElement('span');ln.className='ln';
+    l.forEach(([w,t,o],i)=>{const s=document.createElement('span');s.className='wd'+(o?' o':'');s.textContent=w+(i<l.length-1?' ':'');s._t=t;ln.appendChild(s);el._w.push(s)});
+    el.appendChild(ln)});
+}
+function renderText(el,t,tin,tout){
+  // word reveal + block exit
+  let ex=tout!=null?pr(t,tout,.28):0;
+  el.style.opacity=1-ex;
+  el.style.filter=ex>0?`blur(${ex*18}px)`:'none';
+  el.style.transform=`translateY(${-ex*30}px)`;
+  el._w.forEach(s=>{const p=pr(t,s._t-0.06,.38);const e=eo(p);
+    s.style.opacity=p;s.style.filter=p<1?`blur(${(1-p)*16}px)`:'none';s.style.transform=`translateY(${(1-e)*26}px)`;});
+}
+const A=(w,t,o)=>[w,t,o];
+buildText($('tA'),[[A('Vous',0),A('avez',.16),A('un',.36),A('déplacement',.52)],[A('important ?',.9,1)]]);
+buildText($('tC1'),[[A('Le',5.36),A('Mitsubishi',5.42),A('Pajero',5.96)],[A('7 places',6.38,1)]]);
+buildText($('tC2'),[[A('vous',6.98),A('offre',7.22),A("l'espace,",7.6,1)],[A('le',8.3),A('confort',8.38,1),A('et',8.74),A('la',9.12),A('puissance',9.28,1)],[A("d'un",9.8),A('vrai',10.06),A('4x4.',10.26,1)]]);
+buildText($('tD1'),[[A('Dans',11.18),A('Abidjan',11.28,1),A('comme',11.72)],[A('à',11.98),A("l'intérieur",12.1),A('du',12.32),A('pays,',12.62,1)]]);
+buildText($('tD2'),[[A('partez',13.22),A("l'esprit",13.56)],[A('tranquille.',13.88,1)]]);
+buildText($('tE1'),[[A('Avec',14.82),A('ou',15.12),A('sans',15.38,1)],[A('chauffeur,',15.52)]]);
+buildText($('tE2'),[[A("C'est",16.26),A('vous',16.36,1)],[A('qui',16.56),A('choisissez.',16.72)]]);
+buildText($('tH'),[[A('Votre',27.72),A('route,',27.9)],[A('notre',28.56),A('engagement.',28.72,1)]]);
+
+// pills scene B
+const PILLS=[['Business',1.78,300,760,-5],['Mariage',2.52,700,960,4],['Cérémonie',3.26,330,1160,-3],['Voyage en famille',4.08,610,1360,3]];
+PILLS.forEach(p=>{const d=document.createElement('div');d.className='pill';d.textContent=p[0];
+  d.style.cssText+=`height:150px;padding:0 64px;font-weight:800;font-size:64px;color:#fff;letter-spacing:-1px;`;
+  $('pills').appendChild(d);p.el=d;});
+// chips scene C
+const CHIPS=[['Espace',7.68,90],['Confort',8.38,390],['Puissance',9.28,700]];
+CHIPS.forEach(c=>{const d=document.createElement('div');d.className='pill';d.textContent=c[0];
+  d.style.cssText+=`top:1500px;left:${c[2]}px;height:96px;padding:0 40px;background:#111;color:#fff;font-weight:700;font-size:42px;box-shadow:0 16px 30px rgba(0,0,0,.25)`;
+  $('chips').appendChild(d);c.el=d;});
+
+function show(id,on){$(id).style.display=on?'block':'none'}
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function counter(el,t,t0,t1,from,to){const p=eo(pr(t,t0,t1-t0));el.textContent=fmt(lerp(from,to,p))}
+function centerPill(el,cx,cy){el.style.left=(cx-el.offsetWidth/2)+'px';el.style.top=(cy-el.offsetHeight/2)+'px'}
+
+const path=$('rpath');const PL=path.getTotalLength();path.style.strokeDasharray=PL;
+
+window.render=function(T){
+  const t=T-OFF;
+  // scene windows
+  show('sA',t<5.62); show('sC',t>=5.3&&t<11.25); show('sD',t>=10.95&&t<14.95);
+  show('sE',t>=14.6&&t<17.75); show('sF',t>=17.3&&t<26.75); show('sH',t>=26.3&&t<29.75);
+  show('sI',t>=29.3&&t<35.75); show('sJ',t>=35.3);
+
+  // ---------- A/B
+  if(t<5.62){
+    const ein=eo(pr(t,-.3,.9));
+    const lc=$('lcard');
+    const bob=Math.sin(t*2.2)*12;
+    const out=eio(pr(t,1.55,.4));
+    lc.style.opacity=ein*(1-out);
+    lc.style.transform=`perspective(1200px) translateY(${(1-ein)*220+bob-out*120}px) rotateX(${14-ein*6+Math.sin(t*1.6)*3}deg) rotateY(${Math.sin(t*1.3)*6}deg) scale(${(.7+.3*ein)*(1-out*.3)})`;
+    lc.style.filter=`blur(${(1-ein)*20+out*24}px)`;
+    $('plate').style.opacity=ein*(1-out*.6);
+    renderText($('tA'),t,0,1.6);
+    PILLS.forEach((p,i)=>{const e=p.el;const pp=pr(t,p[1]-.08,.45);const b=eb(pp);
+      const active=t>=p[1]-.08&&(i==PILLS.length-1||t<PILLS[i+1][1]-.08);
+      e.style.background=active?'linear-gradient(180deg,#ff7a12,#e02a02)':'rgba(255,255,255,.07)';
+      e.style.border=active?'none':'2px solid rgba(255,255,255,.16)';
+      e.style.boxShadow=active?'0 0 70px rgba(255,90,10,.6)':'none';
+      e.style.color=active?'#fff':'rgba(255,255,255,.75)';
+      centerPill(e,p[2],p[3]);
+      const ex=eio(pr(t,4.95,.35));
+      e.style.opacity=Math.min(pp*1.6,1)*(1-ex);
+      e.style.transform=`scale(${(.4+.6*b)*(1+ex*.4)}) rotate(${p[4]*(1-pp*.5)}deg) translateY(${-ex*80}px)`;
+      e.style.filter=`blur(${(1-pp)*14+ex*20}px)`;});
+  }
+  // ---------- C
+  if(t>=5.3&&t<11.25){
+    renderText($('tC1'),t,0,6.9); renderText($('tC2'),t,0,10.85);
+    const c=$('carCard');const p=eo(pr(t,5.45,.7));const ex=eio(pr(t,10.85,.35));
+    const lift=eio(pr(t,7.0,.6));
+    c.style.opacity=p*(1-ex);
+    c.style.transform=`perspective(1400px) translateY(${(1-p)*160+lift*110}px) rotateX(${(1-p)*22}deg) scale(${(.82+.18*p)*(1+ex*.15)})`;
+    c.style.filter=`blur(${(1-p)*22+ex*26}px)`;
+    $('carImg').style.transform=`scale(${1.04+pr(t,5.4,5.5)*.1}) translateX(${-pr(t,5.4,5.5)*20}px)`;
+    CHIPS.forEach(ch=>{const q=pr(t,ch[1]-.05,.4);ch.el.style.opacity=q*(1-ex);ch.el.style.transform=`translateY(${(1-eb(q))*60+lift*0+ex*-40}px) scale(${.6+.4*eb(q)})`;ch.el.style.filter=`blur(${(1-q)*12+ex*20}px)`;ch.el.style.top='1640px'});
+    const b=$('b4x4');const q=pr(t,9.85,.5);
+    b.style.opacity=Math.min(q*2,1)*(1-ex);
+    b.style.transform=`scale(${eb(q)*(1+ex*.2)}) rotate(${(1-q)*-18+4}deg)`;
+    b.style.filter=`blur(${(1-q)*10+ex*24}px)`;
+    b.style.top='1180px';
+  }
+  // ---------- D
+  if(t>=10.95&&t<14.95){
+    const ein=eo(pr(t,10.95,.35));
+    $('sD').style.opacity=ein;
+    renderText($('tD1'),t,0,13.05); renderText($('tD2'),t,0,14.5);
+    const dp=eio(pr(t,11.2,1.6));
+    path.style.strokeDashoffset=PL*(1-dp);
+    const pt=path.getPointAtLength(PL*dp);
+    for(const id of ['rdot','rdotg']){$(id).setAttribute('cx',pt.x);$(id).setAttribute('cy',pt.y)}
+    $('rdotg').setAttribute('r',36+Math.sin(t*10)*8);
+    const fade=pr(t,13.0,.4);
+    $('route').style.opacity=1-fade*.85;
+    const pa=pr(t,11.28,.4),pb=pr(t,12.5,.4);
+    const A_=$('pinA'),B_=$('pinB');
+    centerPill(A_,250,1660);centerPill(B_,760,660);
+    A_.style.opacity=pa*(1-fade);A_.style.transform=`scale(${eb(pa)})`;A_.style.filter=`blur(${(1-pa)*10}px)`;
+    B_.style.opacity=pb*(1-fade);B_.style.transform=`scale(${eb(pb)})`;B_.style.filter=`blur(${(1-pb)*10}px)`;
+    const oc=$('offCard');const q=eo(pr(t,13.05,.6));const ex=eio(pr(t,14.5,.35));
+    oc.style.opacity=q*(1-ex);
+    oc.style.transform=`perspective(1400px) translateY(${(1-q)*500}px) rotate(${(1-q)*-8}deg) rotateX(${(1-q)*25}deg) scale(${1+ex*.15})`;
+    oc.style.filter=`blur(${(1-q)*18+ex*24}px)`;
+    $('offImg').style.transform=`scale(${1.06+pr(t,13,1.6)*.08}) translateX(${pr(t,13,1.6)*-24}px)`;
+  }
+  // ---------- E
+  if(t>=14.6&&t<17.75){
+    const ein=eo(pr(t,14.6,.3)); $('sE').style.opacity=ein;
+    renderText($('tE1'),t,0,16.1); renderText($('tE2'),t,0,17.35);
+    const tg=$('tog');const p=pr(t,14.75,.5);const ex=eio(pr(t,17.35,.3));
+    tg.style.opacity=p*(1-ex);tg.style.transform=`scale(${(.7+.3*eb(p))*(1+ex*.2)})`;tg.style.filter=`blur(${(1-p)*14+ex*20}px)`;
+    // knob position: left -> right at 15.38 -> left at click 16.62
+    let k=eio(pr(t,15.32,.32))-eio(pr(t,16.62,.32));
+    $('knob').style.left=(18+k*460)+'px';
+    const sq=1+Math.sin(Math.PI*pr(t,15.32,.32))*.08+Math.sin(Math.PI*pr(t,16.62,.32))*.08;
+    $('knob').style.transform=`scaleX(${sq})`;
+    $('lAvec').style.color=k<.5?'#fff':'#777';$('lSans').style.color=k>=.5?'#fff':'#777';
+    // cursor travels then clicks
+    const cu=$('cursor');const cm=eio(pr(t,16.0,.55));
+    const cx=lerp(900,250,cm),cy=lerp(1500,1050,cm);
+    const press=Math.sin(Math.PI*pr(t,16.58,.16));
+    cu.style.opacity=pr(t,15.95,.15)*(1-ex);cu.style.left=cx+'px';cu.style.top=cy+'px';cu.style.transform=`scale(${1-press*.18})`;
+    const r=$('ripple');const rp=pr(t,16.6,.5);
+    r.style.left=(250-80)+'px';r.style.top=(1050-80)+'px';r.style.opacity=rp>0&&rp<1?(1-rp):0;r.style.transform=`scale(${.3+rp*1.6})`;
+    const ok=$('okPill');const op=pr(t,16.75,.45);centerPill(ok,540,1300);
+    ok.style.opacity=op*(1-ex);ok.style.transform=`translateY(${(1-eb(op))*50}px) scale(${.7+.3*eb(op)})`;ok.style.filter=`blur(${(1-op)*12+ex*20}px)`;
+  }
+  // ---------- F/G
+  if(t>=17.3&&t<26.75){
+    const ein=eo(pr(t,17.3,.35));
+    $('sF').style.opacity=ein;
+    $('fBg').style.transform=`scale(${1.05+pr(t,17.3,9)*.12})`;
+    const z=$('zone');const zp=pr(t,17.5,.45);
+    const flip=pr(t,22.0,.4);
+    z.textContent=flip<.5?'DANS ABIDJAN':'HORS ABIDJAN';
+    const ex=eio(pr(t,26.3,.35));
+    z.style.opacity=zp*(1-ex);
+    z.style.transform=`perspective(900px) rotateX(${Math.sin(Math.PI*flip)*80*(flip<.5?1:-1)}deg) scale(${eb(zp)*(1+ex*.2)})`;
+    z.style.filter=`blur(${(1-zp)*14+ex*20}px)`;
+    const P1=$('p1'),P2=$('p2');
+    // phase 1 (Dans) 17.9 - 22.0 ; phase 2 (Hors) 22.3 - 26.3
+    const ph2=t>=22.15;
+    const a1=ph2?22.4:18.15, a2=ph2?24.45:20.2;
+    const outP=ph2?0:eio(pr(t,21.85,.3));
+    [[P1,a1],[P2,a2]].forEach(([P,a],i)=>{
+      const q=pr(t,a,.5);const e=eo(q);
+      P.style.opacity=Math.min(q*2,1)*(1-outP)*(1-ex);
+      P.style.transform=`perspective(1600px) translateX(${(1-e)*(ph2?700:-700)+outP*-700}px) rotateY(${(1-e)*(ph2?-28:28)}deg) scale(${1+ex*.15})`;
+      P.style.filter=`blur(${(1-q)*16+outP*16+ex*22}px)`;
+    });
+    const n1=P1.querySelector('.num'),n2=P2.querySelector('.num');
+    if(!ph2){counter(n1,t,18.3,18.95,0,60000);counter(n2,t,20.35,20.95,0,50000);}
+    else{counter(n1,t,22.75,23.35,0,80000);counter(n2,t,24.6,25.2,0,70000);}
+    // pulse when number lands
+    const land=(tt)=>Math.sin(Math.PI*pr(t,tt,.3));
+    const l1=ph2?land(23.35):land(18.95), l2=ph2?land(25.2):land(20.95);
+    n1.style.transform=`scale(${1+l1*.07})`;n1.style.transformOrigin='left center';
+    n2.style.transform=`scale(${1+l2*.07})`;n2.style.transformOrigin='left center';
+    P1.querySelector('.stripe').style.boxShadow=`0 0 ${60+l1*80}px rgba(255,90,10,${.55+l1*.4})`;
+    P2.querySelector('.stripe').style.boxShadow=`0 0 ${60+l2*80}px rgba(255,90,10,${.55+l2*.4})`;
+  }
+  // ---------- H
+  if(t>=26.3&&t<29.75){
+    const ein=eo(pr(t,26.3,.3));$('sH').style.opacity=ein;
+    const c=$('hCard');const q=pr(t,26.45,.6);
+    c.style.opacity=Math.min(q*1.8,1);
+    c.style.transform=`perspective(1400px) scale(${.55+.45*eb(q)}) rotateX(${(1-q)*30+Math.sin(t*1.5)*3}deg) rotateY(${Math.sin(t*1.2)*5}deg) translateY(${Math.sin(t*2)*8}px)`;
+    c.style.filter=`blur(${(1-q)*20}px)`;
+    renderText($('tH'),t,0,null);
+  }
+  // ---------- I
+  if(t>=29.3&&t<35.75){
+    const cp=$('cPill');const q=pr(t,29.55,.45);centerPill(cp,540,625);
+    cp.style.opacity=Math.min(q*2,1);cp.style.transform=`scale(${eb(q)})`;cp.style.filter=`blur(${(1-q)*12}px)`;
+    const ic=$('phIcon');const iq=pr(t,30.0,.45);
+    ic.style.opacity=iq;ic.style.transform=`scale(${eb(iq)}) rotate(${Math.sin(t*28)*(t>30.2&&t<31.2?10:0)}deg)`;
+    const n1=$('num1'),n2=$('num2');
+    const g1=[['(+225)',30.38]];
+    const g2=[['07',31.44],['08',32.1],['49',32.8],['69',33.56],['01',34.24]];
+    const mk=(arr)=>arr.map(([s,tt])=>{const p=pr(t,tt-.06,.35);const e=eb(p);
+      return `<span style="display:inline-block;opacity:${p};filter:blur(${(1-p)*14}px);transform:translateY(${(1-e)*40}px) scale(${.6+.4*e})">${s}</span>`}).join('<span style="display:inline-block;width:.28em"></span>');
+    n1.innerHTML=mk(g1);n2.innerHTML=mk(g2);
+    const u=$('uline');const up=eo(pr(t,34.6,.4));u.style.transform=`scaleX(${up})`;u.style.opacity=up>0?1:0;
+    const ex=eio(pr(t,35.3,.4));
+    $('sI').style.transform=`scale(${1+ex*.1})`;$('sI').style.filter=ex>0?`blur(${ex*20}px)`:'none';
+  }
+  // ---------- J
+  if(t>=35.3){
+    const q=pr(t,35.5,.6);
+    $('sJ').style.opacity=eo(pr(t,35.3,.4));
+    const c=$('jCard');c.style.opacity=q;c.style.transform=`scale(${.7+.3*eb(q)})`;c.style.filter=`blur(${(1-q)*16}px)`;
+    const a=pr(t,35.9,.4),b=pr(t,36.2,.4);
+    $('jT1').style.opacity=a;$('jT1').style.filter=`blur(${(1-a)*12}px)`;
+    $('jT2').style.opacity=b;$('jT2').style.filter=`blur(${(1-b)*12}px)`;$('jT2').style.transform=`translateY(${(1-eo(b))*30}px)`;
+  }
+  // ---------- transitions (orange shape zoom / circle wipe)
+  const w=$('wipe');w.style.display='none';
+  const W=(t0,dur,color,cx,cy,shape)=>{const p=pr(t,t0,dur);if(p>0&&p<1){w.style.display='block';w.style.background=color;
+      w.style.left=cx+'px';w.style.top=cy+'px';
+      const s=p<.55?eio(p/.55)*16:16;const o=p<.55?1:1-eio((p-.55)/.45);
+      w.style.borderRadius=shape=='sq'?`${lerp(60,0,p)}px`:'50%';
+      w.style.opacity=o;w.style.transform=`scale(${s}) rotate(${shape=='sq'?(1-p)*45:0}deg)`;}};
+  W(5.0,.65,'linear-gradient(160deg,#ff8a1f,#e02a02)',540,960,'sq');
+  W(17.05,.55,'#050505',250,1050,'c');
+  W(29.0,.6,'linear-gradient(180deg,#ff8a1f,#d92500)',540,1250,'c');
+  // white flashes on hard cuts
+  const f=$('flash');let fo=0;
+  for(const ft of [10.95,14.6,26.3]){const p=pr(t,ft-.08,.35);if(p>0&&p<1)fo=Math.max(fo,Math.sin(Math.PI*p)*.85)}
+  f.style.opacity=fo;
+  // global fade-in / fade-out
+  document.getElementById('stage').style.opacity=cl(T/0.25)*(1-pr(T,37.9,.4));
+};
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r))));
+</script>
+</body></html>
