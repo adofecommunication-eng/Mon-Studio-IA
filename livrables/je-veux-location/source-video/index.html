@@ -95,7 +95,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
   <div class="pill" id="okPill" style="left:0;top:1230px;height:100px;padding:0 44px;background:#111;color:#fff;font-weight:700;font-size:42px;gap:18px">
      <span style="display:inline-flex;width:52px;height:52px;border-radius:50%;background:#ff5a0a;align-items:center;justify-content:center">
        <svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-     Selon vos besoins
+     <span id="okTxt">Selon vos besoins</span>
   </div>
 </div>
 
@@ -126,6 +126,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
   </div>
   <div class="abs" id="num1" style="left:0;right:0;top:1010px;text-align:center;font-weight:800;font-size:96px;color:#fff;letter-spacing:-1px"></div>
   <div class="abs" id="num2" style="left:0;right:0;top:1140px;text-align:center;font-weight:900;font-size:138px;color:#fff;letter-spacing:-3px;white-space:nowrap"></div>
+  <div class="pill" id="sPrice" style="left:0;top:1440px;height:120px;padding:0 54px;background:#111;color:#fff;font-weight:800;font-size:50px;gap:16px;display:none;box-shadow:0 20px 50px rgba(100,20,0,.35)">Pajero 7 places · <span style="color:#ff7a1f">dès 50.000 FCFA/jour</span></div>
   <div class="abs" id="uline" style="left:140px;top:1335px;width:800px;height:12px;border-radius:6px;background:#fff;transform-origin:left"></div>
 </div>
 
@@ -189,6 +190,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 
 <script>
 const OFF=0.3;
+window.SHORT=location.search.includes('short');
+if(window.SHORT)document.getElementById('okTxt').textContent='Dès 50.000 FCFA / jour';
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const pr=(t,a,d)=>cl((t-a)/d);
@@ -389,6 +392,8 @@ window.render=function(T){
     const mk=(arr)=>arr.map(([s,tt])=>{const p=pr(t,tt-.06,.35);const e=eb(p);
       return `<span style="display:inline-block;opacity:${p};filter:blur(${(1-p)*14}px);transform:translateY(${(1-e)*40}px) scale(${.6+.4*e})">${s}</span>`}).join('<span style="display:inline-block;width:.28em"></span>');
     n1.innerHTML=mk(g1);n2.innerHTML=mk(g2);
+    if(window.SHORT){const sp=$('sPrice');sp.style.display='flex';const q=pr(t,29.95,.5);centerPill(sp,540,1500);
+      sp.style.opacity=Math.min(q*2,1);sp.style.transform=`translateY(${(1-eb(q))*50}px) scale(${.7+.3*eb(q)})`;sp.style.filter=`blur(${(1-q)*12}px)`;}
     const u=$('uline');const up=eo(pr(t,34.6,.4));u.style.transform=`scaleX(${up})`;u.style.opacity=up>0?1:0;
     const ex=eio(pr(t,35.3,.4));
     $('sI').style.transform=`scale(${1+ex*.1})`;$('sI').style.filter=ex>0?`blur(${ex*20}px)`:'none';
@@ -418,7 +423,7 @@ window.render=function(T){
   f.style.opacity=fo;
   // global fade-in / fade-out
   for(const ft of [39.6]){const p=pr(t,ft-.06,.45);if(p>0&&p<1)fo=Math.max(fo,Math.pow(1-p,1.5))}
-  f.style.opacity=fo;
+  f.style.opacity=Math.max(fo,window.EXTRA_FLASH||0);
   finale(t,T);
   document.getElementById('stage').style.opacity=cl(T/0.25)*(1-pr(T,47.25,.55));
 };

@@ -22,6 +22,7 @@
 - `pajero-7-places-tarifs-4k.jpg` : affiche 3920×4320, textes redessinés en vectoriel (script : `source-video/build_affiche_4k.py`). L'original est `affiche-originale.jpg`.
 - `script-voix-off-pajero.md` : script de la voix off (40 s + version 15 s).
 - **Vidéo pub validée par le client (« bravooo ») : `pub-pajero-7-places-motion-v4.mp4`**, 1080×1920, 30 i/s, 47,8 s. Les versions v1 à v3 sont des étapes intermédiaires.
+- **Version courte 15 s : `pub-pajero-7-places-15s.mp4`**, 1080×1920. Même rendu que la v4, réassemblé par `render15.js` (page `index.html?short`) : Pajero 0–5,8 s → interrupteur 5,8–8,45 s → contact 8,45–13,9 s → logo final accéléré 13,9–15 s. La voix off est montée à partir de l'enregistrement complet (passages : « Le Mitsubishi Pajero… vrai 4x4 », « Avec ou sans chauffeur… », « Contactez-nous… »). Les prix sont affichés à l'écran (« dès 50.000 FCFA/jour »). Son : `audio15.py`.
 - `liste-effets-sonores.md` : cue sheet de la v1 (obsolète côté sons, utile pour les minutages).
 
 ## Vidéo v4 — comment elle est fabriquée
@@ -43,4 +44,4 @@
 1. Les photos « tout-terrain » (`assets/off1.jpg`, `off2.jpg`) montrent un Pajero **gris à plaque sud-africaine** : il faut les remplacer par des photos du vrai véhicule noir du client.
 2. La transcription de la voix off a entendu « Pajiro », « Je veux l'occasion » et « Or Abidjan » : faire vérifier la prononciation et réenregistrer si besoin.
 3. Licences d'usage publicitaire de la musique et des effets à confirmer par le client.
-4. Déclinaisons proposées : version 15 s, format carré 1:1, autres véhicules (même base, changer photos, prix et nom).
+4. Déclinaisons proposées : (15 s faite) format carré 1:1, autres véhicules (même base, changer photos, prix et nom).
