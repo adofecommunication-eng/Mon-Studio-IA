@@ -4,6 +4,7 @@
 - Entrepreneur chrétien, dirigeant d'**ADOFE COMMUNICATION** (agence de communication 360°, Abidjan). Répondre en **français**, avec un ton chaleureux. Une bénédiction en fin de message est appréciée.
 - Il veut un rendu **professionnel, pas « générique »**. Ce qui sent le généré automatiquement (sons synthétiques, effets standards) est refusé.
 - Il donne des retours **précis, à la seconde** : les appliquer à la lettre, sans rien changer d'autre (« ne fais pas n'importe quoi »). Si une consigne est ambiguë, dire clairement comment on l'interprète et lister exactement ce qui a changé.
+- Légendes pour les réseaux sociaux : **5 hashtags maximum**.
 - Il aime le motion design très dynamique et les finals cinématiques (travelling à la Nolan, révélation, transition magique, « applaudissements »).
 
 ## Client : JE VEUX LOCATION (location de véhicules, Abidjan)
