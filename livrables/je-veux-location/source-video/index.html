@@ -145,6 +145,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
     <div class="abs pan" data-z="-4100" data-x="-230" data-y="40" data-ry="18" style="width:900px;height:600px"><img src="assets/off1.jpg"></div>
     <div class="abs pan" data-z="-5500" data-x="0" data-y="0" data-ry="0" style="width:1250px;height:872px"><img src="assets/car.jpg"></div>
   </div>
+  <div class="abs" id="rays" style="left:-760px;top:-340px;width:2600px;height:2600px;border-radius:50%;opacity:0;mix-blend-mode:screen;filter:blur(5px);
+     background:repeating-conic-gradient(from 0deg,rgba(255,150,60,0) 0deg,rgba(255,170,90,.16) 3deg,rgba(255,150,60,0) 8deg);
+     -webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 30%,transparent 62%);mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 30%,transparent 62%)"></div>
+  <div class="abs" id="vglow" style="left:240px;top:660px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,240,1),rgba(255,170,80,.6) 30%,rgba(255,110,20,0) 70%);opacity:0;mix-blend-mode:screen"></div>
+  <canvas id="dcv" width="1080" height="1920" class="abs" style="left:0;top:0"></canvas>
   <div id="streaks"></div>
   <div class="abs" id="cap" style="left:0;right:0;top:900px;text-align:center;font-weight:600;font-size:58px;color:#fff;text-transform:uppercase;white-space:nowrap"></div>
 </div>
@@ -154,9 +159,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
     <div class="abs" id="rvGrade" style="inset:0;background:linear-gradient(180deg,rgba(255,120,30,.18),rgba(0,0,0,0) 40%,rgba(0,0,0,.35));mix-blend-mode:multiply"></div>
     <div class="abs" id="sweep" style="top:-200px;width:260px;height:1300px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,240,220,.55),rgba(255,255,255,0));mix-blend-mode:screen;transform:rotate(18deg)"></div>
     <div id="flares"></div>
+    <div class="abs" id="leak" style="top:-300px;width:900px;height:1500px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,150,50,.55),rgba(255,90,10,0) 65%);mix-blend-mode:screen;opacity:0"></div>
   </div>
 </div>
 <div class="scene" id="sF4" style="background:radial-gradient(ellipse 75% 45% at 50% 42%,#ffffff 0%,#f6f4f2 45%,#ddd6d0 85%,#cfc6bf 100%)">
+  <div class="abs" id="sun" style="left:-560px;top:-504px;width:2200px;height:2200px;border-radius:50%;opacity:0;
+     background:repeating-conic-gradient(from 0deg,rgba(255,140,40,0) 0deg,rgba(255,140,40,.20) 5deg,rgba(255,140,40,0) 12deg);
+     -webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.7) 18%,transparent 55%);mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.7) 18%,transparent 55%)"></div>
   <div class="abs" id="fLogo" style="left:160px;top:600px;width:760px;height:392px">
     <img src="assets/logo.png" style="width:760px;display:block">
     <div class="abs" id="fShine" style="inset:0;-webkit-mask:url(assets/logo.png) 0 0/760px 392px;mask:url(assets/logo.png) 0 0/760px 392px">
@@ -427,6 +436,22 @@ const FLARES=[[29,977],[515,977]].map(([x,y])=>{const d=document.createElement('
   d.innerHTML=`<div class="abs" style="left:-620px;top:-8px;width:1240px;height:16px;border-radius:8px;background:linear-gradient(90deg,rgba(255,140,50,0),rgba(255,220,180,1),rgba(255,140,50,0))"></div>
   <div class="abs" style="left:-130px;top:-130px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,1),rgba(255,200,140,.7) 25%,rgba(255,120,30,0) 70%)"></div>`;
   d.style.left=x+'px';d.style.top=(y-524)+'px';$('flares').appendChild(d);return d});
+// speed-ramped dolly: fast in, slow-motion middle, brutal rush
+function camF(u){if(u<.30)return .42*eo(u/.30);if(u<.72)return .42+.08*(u-.30)/.42;return .50+.50*Math.pow((u-.72)/.28,2.6);}
+const camZof=u=>-800+6530*camF(u);
+const DUST=[];for(let i=0;i<620;i++)DUST.push({x:(rnd(i*3+500)-.5)*3400,y:(rnd(i*3+501)-.5)*3400,z:-6200+rnd(i*3+502)*6900,b:.4+rnd(i*7+3)*.6});
+const EMB=[];for(let i=0;i<170;i++)EMB.push({x:rnd(i*5+900)*1080,v:.25+rnd(i*5+901)*.35,p:rnd(i*5+902),w:1+rnd(i*5+903)*2,s:1.5+rnd(i*5+904)*3.5});
+function drawDust(t,u,camZ,roll){
+  const g=$('dcv').getContext('2d');g.clearRect(0,0,1080,1920);g.globalCompositeOperation='lighter';
+  const camP=camZof(Math.max(0,u-.035));const ra=roll*Math.PI/180,cr=Math.cos(ra),sr=Math.sin(ra);
+  const proj=(x,y,z)=>{const s=1000/(1000-z);const X=x*s,Y=y*s;return [540+X*cr-Y*sr,960+X*sr+Y*cr,s]};
+  for(const d of DUST){const zr=d.z+camZ;if(zr>=920||zr<-6000)continue;const zp=Math.min(d.z+camP,919);
+    const [x,y,s]=proj(d.x,d.y,zr),[px,py]=proj(d.x,d.y,zp);
+    const al=d.b*cl((zr+6000)/3000)*(1-cl((zr-750)/170));if(al<=0.01)continue;
+    g.strokeStyle=`rgba(255,${200-((d.b*60)|0)},150,${al})`;g.lineWidth=Math.min(7,1.2*s);g.lineCap='round';
+    g.beginPath();g.moveTo(px,py);g.lineTo(x+.01,y);g.stroke();}
+  g.globalCompositeOperation='source-over';
+}
 // particles
 let PS=null, SP=null;
 function rnd(i){const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
@@ -459,10 +484,14 @@ function finale(t,T){
   if(t>=R0-.05&&t<RV+.05){
     const u=pr(t,R0,RV-R0);
     $('sF1').style.opacity=eo(pr(t,R0-.05,.5));
-    const f=0.5*u+0.5*Math.pow(u,4.2);
-    const camZ=5730*f;
+    const camZ=camZof(u);
+    const rush=pr(u,.72,.28);
+    const shk=Math.pow(rush,1.5)*9;
     const roll=Math.sin(u*Math.PI)*5+u*4;
-    $('world').style.transform=`rotateZ(${roll}deg) translateX(${Math.sin(u*2.4)*40}px)`;
+    $('world').style.transform=`translate(${(rnd(Math.floor(T*30))-.5)*shk*2}px,${(rnd(Math.floor(T*30)+7)-.5)*shk*2}px) rotateZ(${roll}deg) translateX(${Math.sin(u*2.4)*40}px)`;
+    $('rays').style.opacity=.25+.75*rush;$('rays').style.transform=`rotate(${t*6}deg) scale(${1+rush*.4})`;
+    $('vglow').style.opacity=Math.pow(rush,2.2);$('vglow').style.transform=`scale(${.4+2.2*Math.pow(rush,2.5)})`;
+    drawDust(t,u,camZ,roll);
     pans.forEach(p=>{const zr=+p.dataset.z+camZ;const vis=zr<880;
       p.style.display=vis?'block':'none';
       p.style.transform=`translate3d(${p.dataset.x}px,${p.dataset.y}px,${zr}px) rotateY(${p.dataset.ry*(1-cl((zr+1500)/2400))}deg)`;
@@ -483,6 +512,7 @@ function finale(t,T){
     const sw=pr(t,40.7,.9);$('sweep').style.left=lerp(-400,1300,eio(sw))+'px';$('sweep').style.opacity=sw>0&&sw<1?1:0;
     const hl=pr(t,40.15,.25);
     FLARES.forEach((d,i)=>{const fl=hl*(0.85+0.15*Math.sin(t*23+i*2));d.style.opacity=fl*(1-pr(t,PM,.3));d.style.transform=`scale(${lerp(.4,1,eb(hl))})`;});
+    const lk=pr(t,RV+.1,2.2);$('leak').style.left=lerp(-900,1100,eio(lk))+'px';$('leak').style.opacity=Math.sin(Math.PI*lk)*.9;
     const dis=pr(t,PM,.35);$('rvBox').style.opacity=1-dis;
     $('rvImg').style.filter=`brightness(${1+hl*.15}) saturate(1.1)`;
     const ct=pr(t,39.85,.7),cb=pr(t,40.5,.6);
@@ -493,7 +523,7 @@ function finale(t,T){
   } else {$('capT').style.opacity=0;$('capB').style.opacity=0;}
   // ---- F3 particles + dawn
   const cv=$('pcv');const dawn=$('dawn');
-  const inP=t>=PM&&t<FL+1.8;
+  const inP=t>=PM;
   cv.style.display=inP?'block':'none';
   dawn.style.display=(t>=PM&&t<FL-.08)?'block':'none';
   dawn.style.opacity=eio(pr(t,42.85,.85));
@@ -502,6 +532,8 @@ function finale(t,T){
     const fadeP=1-pr(t,FL-.12,.3);
     if(fadeP>0){
       const cx=540,cy=900;
+      const dark=1-pr(t,42.85,.6);
+      g.globalCompositeOperation=dark>.5?'lighter':'source-over';
       for(const q of PS){
         const u=pr(t,PM+q.d,1.0);const e=eio(u);
         const [sx,sy,sr,sg,sb]=q.s,[ex,ey,er,eg,ebb]=q.e;
@@ -512,12 +544,23 @@ function finale(t,T){
         const x=a*a*sx+2*a*b*kx+b*b*ex, y=a*a*sy+2*a*b*ky+b*b*ey;
         const r=Math.round(lerp(sr,er,e)),gg=Math.round(lerp(sg,eg,e)),bb=Math.round(lerp(sb,ebb,e));
         const glow=Math.sin(Math.PI*u);
+        if(u>0.02&&u<0.98){const e2=eio(Math.max(0,u-.05)),a2=1-e2;
+          const px=a2*a2*sx+2*a2*e2*kx+e2*e2*ex, py=a2*a2*sy+2*a2*e2*ky+e2*e2*ey;
+          g.strokeStyle=dark>.5?`rgba(255,150,60,${.35*glow})`:`rgba(${r},${gg},${bb},${.35*glow})`;g.lineWidth=q.sz*.8;
+          g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke();}
         if(glow>.05){g.fillStyle=`rgba(255,140,40,${.07*glow*fadeP})`;g.beginPath();g.arc(x,y,q.sz*2.4,0,6.283);g.fill();}
         g.fillStyle=`rgba(${r},${gg},${bb},${fadeP})`;g.fillRect(x-q.sz/2,y-q.sz/2,q.sz,q.sz);
       }
     }
-    // sparks burst at landing
+    g.globalCompositeOperation='source-over';
+    // shockwave rings at landing
     const st=t-FL;
+    for(const [dl,col] of [[0,'255,110,20'],[.12,'255,190,90']]){const k=(st-dl)/.9;if(k>0&&k<1){
+      g.strokeStyle=`rgba(${col},${(1-k)*.55})`;g.lineWidth=14*(1-k)+1.5;g.beginPath();g.ellipse(540,796,60+1300*eo(k),40+900*eo(k),0,0,6.283);g.stroke();}}
+    // rising embers until the end
+    if(st>0){for(const m of EMB){const age=(st*m.v+m.p)%1;const x=m.x+Math.sin(st*m.w+m.p*9)*40,y=1980-age*2200;
+      const al=Math.min(1,st/.6)*Math.sin(Math.PI*age)*(.55+.45*Math.sin(st*7+m.p*20));
+      g.fillStyle=`rgba(255,${120+((m.p*100)|0)},30,${al*.85})`;g.beginPath();g.arc(x,y,m.s,0,6.283);g.fill();}}
     if(st>0){for(const s of SP){const k=st-s.d;if(k<=0)continue;const x=540+Math.cos(s.a)*s.v*k*0.9,y=795+Math.sin(s.a)*s.v*k*.9+900*k*k;
         const al=cl(1-k/1.5);if(al<=0)continue;g.fillStyle=`rgba(${s.c[0]},${s.c[1]},${s.c[2]},${al})`;g.beginPath();g.arc(x,y,s.sz*(1-k/2),0,6.283);g.fill();}}
   }
@@ -526,7 +569,9 @@ function finale(t,T){
     const lp=pr(t,FL-.12,.35);
     const L=$('fLogo');L.style.opacity=lp;
     const push=pr(t,FL,3.7);
-    L.style.transform=`scale(${(1+(1-eo(lp))*.04)*(1+push*.06)})`;
+    const st3=eb(pr(t,FL-.12,.7));
+    L.style.transform=`perspective(1200px) rotateX(${(1-st3)*28}deg) scale(${(1+(1-eo(lp))*.04)*(1+push*.06)})`;
+    $('sun').style.opacity=.9*eo(pr(t,FL,.8));$('sun').style.transform=`rotate(${t*9}deg) scale(${.6+.4*eo(pr(t,FL,1))})`;
     L.style.filter=`drop-shadow(0 0 ${lerp(60,10,eo(pr(t,FL,1)))}px rgba(255,120,30,${lerp(.9,.25,eo(pr(t,FL,1)))}))`;
     const sh=pr(t,44.4,.9);$('fShineBar').style.left=lerp(-300,1000,eio(sh))+'px';
     const a=pr(t,44.7,.5),b=pr(t,45.1,.55),c=pr(t,45.6,.5);
