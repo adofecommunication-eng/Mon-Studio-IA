@@ -196,6 +196,40 @@ def creme_choco(x):
 </g>'''
 
 
+def croissant(x, y, rot, s=1):
+    segs = [(-30, 6, 7, 5, -40), (-20, -4, 10, 8, -25), (-8, -9, 12, 11, -8), (6, -9, 12, 11, 10), (18, -4, 10, 8, 25), (28, 6, 7, 5, 40)]
+    body = "".join(f'<ellipse cx="{a}" cy="{b}" rx="{c}" ry="{d}" transform="rotate({e} {a} {b})" fill="#C47A32"/>'
+                   f'<path d="M{a-c*.4},{b-d*.6} Q{a},{b+d*.4} {a+c*.4},{b-d*.6}" stroke="#F3D3A2" stroke-width="1.2" fill="none"/>' for a, b, c, d, e in segs)
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{body}</g>'
+
+
+def pain_choco(x, y, rot, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})"><rect x="-26" y="-12" width="52" height="24" rx="9" fill="#C47A32"/>'
+            f'<path d="M-20,-6 H20 M-22,0 H22 M-20,6 H20" stroke="#F3D3A2" stroke-width="1.3"/>'
+            f'<ellipse cx="-24" cy="-2" rx="3" ry="5" fill="#4A2210"/><ellipse cx="24" cy="2" rx="3" ry="5" fill="#4A2210"/></g>')
+
+
+def brioche(x, y, rot, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})"><path d="M-20,10 L-24,-2 H24 L20,10Z" fill="#A9622A"/>'
+            f'<circle cx="-12" cy="-6" r="10" fill="#C47A32"/><circle cx="12" cy="-6" r="10" fill="#C47A32"/><circle cx="0" cy="-14" r="11" fill="#D08A3E"/>'
+            f'<ellipse cx="-3" cy="-18" rx="4" ry="2" fill="#F3D3A2"/></g>')
+
+
+def baguette(x, y, rot, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})"><rect x="-48" y="-8" width="96" height="16" rx="8" fill="#C47A32"/>'
+            f'<path d="M-32,4 L-24,-4 M-14,4 L-6,-4 M4,4 L12,-4 M22,4 L30,-4" stroke="#F3D3A2" stroke-width="2.4" stroke-linecap="round"/></g>')
+
+
+def wheat(x, y, rot, s=1):
+    grains = "".join(f'<ellipse cx="{sd*4}" cy="{-i*7}" rx="2.6" ry="5" transform="rotate({sd*30} {sd*4} {-i*7})" fill="#C9963F"/>' for i in range(1, 6) for sd in (-1, 1))
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})"><path d="M0,14 V-40" stroke="#C9963F" stroke-width="1.6"/>{grains}</g>'
+
+
+VIENNOISERIE = (croissant(34, 34, -18) + pain_choco(120, 30, 14) + baguette(200, 44, -22, .85) + brioche(280, 34, 8)
+                + wheat(330, 62, 28, .9) + brioche(40, 112, -10, .9) + wheat(84, 120, -24, .9) + croissant(160, 112, 20, .95)
+                + pain_choco(246, 118, -16) + croissant(316, 132, -30, .8) + baguette(60, 170, 12, .75) + pain_choco(196, 174, 6, .85))
+
+
 # ---------------------------------------------------------------- zones
 def heading(cx, lines, tagline, ty, bars_y):
     out = ""
@@ -226,7 +260,8 @@ defs = f'''
  .p6{{font-family:"Poppins";font-weight:600}}
  .p8{{font-family:"Poppins";font-weight:800}}
 </style>
-<linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF3"/><stop offset="1" stop-color="#FBEAD0"/></linearGradient>
+<linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E6"/><stop offset="1" stop-color="#F8E2C0"/></linearGradient>
+<pattern id="pVienno" width="360" height="200" patternUnits="userSpaceOnUse" patternTransform="translate(10 -20)"><g opacity=".2">{VIENNOISERIE}</g></pattern>
 <pattern id="pDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r=".9" fill="{CHAR}" opacity=".07"/></pattern>
 <pattern id="pDotsW" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r=".9" fill="#fff" opacity=".07"/></pattern>
 <radialGradient id="glC"><stop offset="0" stop-color="#E9C9A3"/><stop offset=".65" stop-color="#F4DFC4" stop-opacity=".8"/><stop offset="1" stop-color="#FBEAD0" stop-opacity="0"/></radialGradient>
@@ -258,7 +293,7 @@ defs = f'''
 
 body = []
 # fond
-body.append(f'<rect width="{W}" height="{H}" fill="url(#gBg)"/><rect width="{W}" height="{H}" fill="url(#pDots)"/>')
+body.append(f'<rect width="{W}" height="{H}" fill="url(#gBg)"/><rect width="{W}" height="{H}" fill="url(#pVienno)"/><rect width="{W}" height="{H}" fill="url(#pDots)"/>')
 # halos produits
 for cx, g in zip(Z, ["glC", "glJ", "glG"]):
     body.append(glow(cx - D, g) + glow(cx + D, g))
