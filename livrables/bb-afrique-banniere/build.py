@@ -228,8 +228,10 @@ def wheat(x, y, rot, s=1):
 
 
 def d_croissant(x, y, r, s=1):
-    return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><path d="M-34,8 C-30,-14 -12,-22 0,-22 C12,-22 30,-14 34,8 C26,2 20,0 14,4 C10,-6 -10,-6 -14,4 C-20,0 -26,2 -34,8Z"/>'
-            f'<path d="M-14,4 C-14,-8 -8,-14 -4,-20 M14,4 C14,-8 8,-14 4,-20 M-24,0 C-22,-8 -18,-14 -12,-18 M24,0 C22,-8 18,-14 12,-18"/></g>')
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})">'
+            f'<path d="M-9,-16 C-4,-22 4,-22 9,-16 L11,12 C4,16 -4,16 -11,12Z"/>'
+            f'<path d="M-9,-14 C-18,-16 -26,-10 -27,0 L-11,10 M9,-14 C18,-16 26,-10 27,0 L11,10"/>'
+            f'<path d="M-26,-2 C-34,0 -40,8 -38,16 C-32,16 -24,12 -19,6 M26,-2 C34,0 40,8 38,16 C32,16 24,12 19,6"/></g>')
 def d_baguette(x, y, r, s=1):
     return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><rect x="-52" y="-10" width="104" height="20" rx="10"/>'
             f'<path d="M-34,5 L-24,-5 M-12,5 L-2,-5 M10,5 L20,-5 M30,5 L40,-5"/></g>')
