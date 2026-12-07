@@ -6,7 +6,8 @@ import math, pathlib
 HERE = pathlib.Path(__file__).parent
 W, H = 2385, 300
 
-RED, RED_D, CHAR, ORANGE, CREAM = "#D7191F", "#A50F15", "#2B2E33", "#F7941D", "#FFF8EC"
+RED, RED_D, CHAR, ORANGE, CREAM = "#A0292A", "#7B1B1E", "#2B2E33", "#F7941D", "#FFF8EC"
+BLUE, BLUE_D, RED_BG = "#1984A8", "#0F5E7A", "#8E2226"
 
 
 def scoop(cx, cy, r, grad):
@@ -67,13 +68,14 @@ def steam(dx=0):
 
 
 def glow(x, grad):
-    return (f'<circle cx="{x}" cy="150" r="104" fill="url(#{grad})"/>'
-            f'<circle cx="{x}" cy="150" r="92" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9" stroke-dasharray="2 6" stroke-linecap="round"/>')
+    return (f'<circle cx="{x}" cy="154" r="88" fill="#5E1215" opacity=".35"/>'
+            f'<circle cx="{x}" cy="150" r="88" fill="#fff"/><circle cx="{x}" cy="150" r="83" fill="url(#{grad})"/>'
+            f'<circle cx="{x}" cy="150" r="77" fill="none" stroke="{BLUE}" stroke-width="2" opacity=".55" stroke-dasharray="2 6" stroke-linecap="round"/>')
 
 
 def pill(x, text, w=156, fs=12.5):
-    return (f'<g><rect x="{x-w/2}" y="258" width="{w}" height="26" rx="13" fill="{CHAR}"/>'
-            f'<rect x="{x-w/2+3}" y="261" width="{w-6}" height="20" rx="10" fill="none" stroke="{RED}" stroke-width="1"/>'
+    return (f'<g><rect x="{x-w/2}" y="258" width="{w}" height="26" rx="13" fill="{BLUE}" stroke="#fff" stroke-width="2"/>'
+            f'<rect x="{x-w/2+4}" y="262" width="{w-8}" height="18" rx="9" fill="none" stroke="#fff" stroke-width=".8" opacity=".5"/>'
             f'<text x="{x}" y="276" text-anchor="middle" class="pill" font-size="{fs}">{text.upper()}</text></g>')
 
 
@@ -225,6 +227,36 @@ def wheat(x, y, rot, s=1):
     return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})"><path d="M0,14 V-40" stroke="#C9963F" stroke-width="1.6"/>{grains}</g>'
 
 
+def d_croissant(x, y, r, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><path d="M-34,8 C-30,-14 -12,-22 0,-22 C12,-22 30,-14 34,8 C26,2 20,0 14,4 C10,-6 -10,-6 -14,4 C-20,0 -26,2 -34,8Z"/>'
+            f'<path d="M-14,4 C-14,-8 -8,-14 -4,-20 M14,4 C14,-8 8,-14 4,-20 M-24,0 C-22,-8 -18,-14 -12,-18 M24,0 C22,-8 18,-14 12,-18"/></g>')
+def d_baguette(x, y, r, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><rect x="-52" y="-10" width="104" height="20" rx="10"/>'
+            f'<path d="M-34,5 L-24,-5 M-12,5 L-2,-5 M10,5 L20,-5 M30,5 L40,-5"/></g>')
+def d_cupcake(x, y, r, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><path d="M-20,0 L-15,26 H15 L20,0Z M-8,0 L-6,26 M8,0 L6,26 M0,0 V26"/>'
+            f'<path d="M-24,0 C-30,-10 -18,-18 -12,-14 C-12,-26 12,-26 12,-14 C18,-18 30,-10 24,0Z M-4,-22 C-2,-30 4,-30 4,-34"/></g>')
+def d_pain(x, y, r, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><path d="M-30,22 V-6 C-40,-10 -36,-26 -22,-24 C-12,-32 12,-32 22,-24 C36,-26 40,-10 30,-6 V22Z"/>'
+            f'<path d="M-30,-6 H30"/></g>')
+def d_cookie(x, y, r, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><circle r="22"/><circle cx="-8" cy="-6" r="2.5"/><circle cx="7" cy="-9" r="2"/>'
+            f'<circle cx="9" cy="6" r="2.5"/><circle cx="-6" cy="9" r="2"/><circle cx="0" cy="0" r="1.6"/></g>')
+def d_brioche(x, y, r, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><path d="M-26,20 L-30,4 H30 L26,20Z"/>'
+            f'<path d="M-30,4 C-36,-12 -16,-18 -12,-8 C-14,-26 14,-26 12,-8 C16,-18 36,-12 30,4"/><path d="M-6,-14 C-2,-18 4,-18 6,-14"/></g>')
+def d_painchoco(x, y, r, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><rect x="-30" y="-14" width="60" height="28" rx="10"/>'
+            f'<path d="M-22,-5 H22 M-24,3 H24"/><path d="M-30,-6 h-4 v10 h4 M30,-4 h4 v10 h-4"/></g>')
+def d_gateau(x, y, r, s=1):
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><path d="M-28,20 V-4 L28,-16 V20Z M-28,-4 C-18,4 -8,-6 0,2 C8,-6 18,4 28,-6"/>'
+            f'<circle cx="16" cy="-24" r="5"/><path d="M16,-29 C18,-34 22,-36 24,-36"/></g>')
+
+DOODLES = (d_croissant(40, 40, -15) + d_cupcake(140, 30, 10, .9) + d_baguette(250, 50, -28, .9) + d_cookie(360, 34, 0)
+           + d_pain(450, 44, 8, .9) + d_brioche(60, 120, 6, .9) + d_painchoco(170, 112, -12) + d_gateau(290, 128, 8, .9)
+           + d_croissant(400, 120, 22, .9) + d_cookie(480, 140, 0, .8) + d_baguette(110, 186, 14, .8) + d_cupcake(240, 196, -10, .85)
+           + d_painchoco(350, 196, 10, .9) + d_brioche(460, 210, -8, .8))
+
 VIENNOISERIE = (croissant(34, 34, -18) + pain_choco(120, 30, 14) + baguette(200, 44, -22, .85) + brioche(280, 34, 8)
                 + wheat(330, 62, 28, .9) + brioche(40, 112, -10, .9) + wheat(84, 120, -24, .9) + croissant(160, 112, 20, .95)
                 + pain_choco(246, 118, -16) + croissant(316, 132, -30, .8) + baguette(60, 170, 12, .75) + pain_choco(196, 174, 6, .85))
@@ -234,10 +266,10 @@ VIENNOISERIE = (croissant(34, 34, -18) + pain_choco(120, 30, 14) + baguette(200,
 def heading(cx, lines, tagline, ty, bars_y):
     out = ""
     for txt, y, size in lines:
-        out += (f'<text x="{cx+3.5}" y="{y+3.5}" text-anchor="middle" class="h" font-size="{size}" fill="{CHAR}">{txt}</text>'
-                f'<text x="{cx}" y="{y}" text-anchor="middle" class="h" font-size="{size}" fill="{RED}">{txt}</text>')
+        out += (f'<text x="{cx+3.5}" y="{y+3.5}" text-anchor="middle" class="h" font-size="{size}" fill="{BLUE}" stroke="{BLUE}" stroke-width="3" stroke-linejoin="round">{txt}</text>'
+                f'<text x="{cx}" y="{y}" text-anchor="middle" class="h" font-size="{size}" fill="#fff">{txt}</text>')
     out += f'<text x="{cx}" y="{ty}" text-anchor="middle" class="script">{tagline}</text>'
-    for i, col in enumerate([ORANGE, RED, CHAR]):
+    for i, col in enumerate(["#fff", BLUE, "#fff"]):
         out += f'<rect x="{cx-38}" y="{bars_y+i*8}" width="76" height="5" rx="2.5" fill="{col}"/>'
     return out
 
@@ -253,20 +285,20 @@ defs = f'''
  @font-face{{font-family:"Poppins";font-weight:600;src:url("fonts/Poppins-600.ttf")}}
  @font-face{{font-family:"Poppins";font-weight:800;src:url("fonts/Poppins-800.ttf")}}
  .h{{font-family:"Titan One";letter-spacing:1px}}
- .script{{font-family:"Pacifico";font-size:21px;fill:#8A4B2A}}
+ .script{{font-family:"Pacifico";font-size:21px;fill:#FFE3CF}}
  .pill{{font-family:"Poppins";font-weight:800;fill:#fff;letter-spacing:.6px;text-transform:uppercase}}
  .cupLogo{{font-family:"Lobster";fill:{RED}}}
  .logo{{font-family:"Lobster"}}
  .p6{{font-family:"Poppins";font-weight:600}}
  .p8{{font-family:"Poppins";font-weight:800}}
 </style>
-<linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E6"/><stop offset="1" stop-color="#F8E2C0"/></linearGradient>
-<pattern id="pVienno" width="360" height="200" patternUnits="userSpaceOnUse" patternTransform="translate(10 -20)"><g opacity=".2">{VIENNOISERIE}</g></pattern>
+<linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A42A2C"/><stop offset="1" stop-color="#861F22"/></linearGradient>
+<pattern id="pVienno" width="520" height="240" patternUnits="userSpaceOnUse" patternTransform="translate(10 -20)"><g fill="none" stroke="#C25150" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55">{DOODLES}</g></pattern>
 <pattern id="pDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r=".9" fill="{CHAR}" opacity=".07"/></pattern>
 <pattern id="pDotsW" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r=".9" fill="#fff" opacity=".07"/></pattern>
-<radialGradient id="glC"><stop offset="0" stop-color="#E9C9A3"/><stop offset=".65" stop-color="#F4DFC4" stop-opacity=".8"/><stop offset="1" stop-color="#FBEAD0" stop-opacity="0"/></radialGradient>
-<radialGradient id="glJ"><stop offset="0" stop-color="#FFD58A"/><stop offset=".65" stop-color="#FFE5B5" stop-opacity=".8"/><stop offset="1" stop-color="#FBEAD0" stop-opacity="0"/></radialGradient>
-<radialGradient id="glG"><stop offset="0" stop-color="#F8C4D2"/><stop offset=".65" stop-color="#FBDDE2" stop-opacity=".8"/><stop offset="1" stop-color="#FBEAD0" stop-opacity="0"/></radialGradient>
+<radialGradient id="glC"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F6E6D2"/></radialGradient>
+<radialGradient id="glJ"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#FFF1D6"/></radialGradient>
+<radialGradient id="glG"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#FCE6EA"/></radialGradient>
 <linearGradient id="gWhite" x1="0" x2="1"><stop offset="0" stop-color="#D6D0C8"/><stop offset=".35" stop-color="#fff"/><stop offset=".7" stop-color="#F3EFEA"/><stop offset="1" stop-color="#C9C2B9"/></linearGradient>
 <radialGradient id="gCrema" cx=".45" cy=".4"><stop offset="0" stop-color="#D9A060"/><stop offset=".6" stop-color="#A8642E"/><stop offset="1" stop-color="#4A2210"/></radialGradient>
 <linearGradient id="gCupRed" x1="0" x2="1"><stop offset="0" stop-color="#8E0B11"/><stop offset=".3" stop-color="#EC2A30"/><stop offset=".65" stop-color="{RED}"/><stop offset="1" stop-color="#7E0A0F"/></linearGradient>
@@ -285,22 +317,22 @@ defs = f'''
 <radialGradient id="gCherry" cx=".35" cy=".35"><stop offset="0" stop-color="#FF4D5A"/><stop offset="1" stop-color="#A3000F"/></radialGradient>
 <linearGradient id="gCone" x1="0" x2="1"><stop offset="0" stop-color="#C97B2E"/><stop offset=".45" stop-color="#F2B766"/><stop offset="1" stop-color="#B86A22"/></linearGradient>
 <pattern id="pWaffle" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 V12 M0,0 H12" stroke="#9A5718" stroke-width="1.6" opacity=".55"/></pattern>
-<linearGradient id="gRedPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3222A"/><stop offset="1" stop-color="#B5121A"/></linearGradient>
-<linearGradient id="gCharPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363A40"/><stop offset="1" stop-color="#202327"/></linearGradient>
+<linearGradient id="gRedPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E8DB3"/><stop offset="1" stop-color="#136F8F"/></linearGradient>
+<linearGradient id="gCharPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E8DB3"/><stop offset="1" stop-color="#136F8F"/></linearGradient>
 <clipPath id="clipEsp"><path d="M-50,-108 L50,-108 C50,-55 35,-22 0,-22 C-35,-22 -50,-55 -50,-108Z"/></clipPath>
 <clipPath id="clipRimL"><rect x="-90" y="-260" width="200" height="250"/></clipPath>
 '''
 
 body = []
 # fond
-body.append(f'<rect width="{W}" height="{H}" fill="url(#gBg)"/><rect width="{W}" height="{H}" fill="url(#pVienno)"/><rect width="{W}" height="{H}" fill="url(#pDots)"/>')
+body.append(f'<rect width="{W}" height="{H}" fill="url(#gBg)"/><rect width="{W}" height="{H}" fill="url(#pVienno)"/>')
 # halos produits
 for cx, g in zip(Z, ["glC", "glJ", "glG"]):
     body.append(glow(cx - D, g) + glow(cx + D, g))
 # séparateurs de zones
 for sx in [916, 1472]:
-    body.append(f'<line x1="{sx}" y1="38" x2="{sx}" y2="250" stroke="{CHAR}" stroke-width="1.4" stroke-dasharray="1 7" stroke-linecap="round" opacity=".35"/>'
-                f'<rect x="{sx-6}" y="138" width="12" height="12" fill="{RED}" transform="rotate(45 {sx} 144)"/>')
+    body.append(f'<line x1="{sx}" y1="38" x2="{sx}" y2="250" stroke="#fff" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round" opacity=".55"/>'
+                f'<rect x="{sx-6}" y="138" width="12" height="12" fill="{BLUE}" stroke="#fff" stroke-width="2" transform="rotate(45 {sx} 144)"/>')
 # petits éléments flottants
 body.append(bean(470, 52, 25, .8) + bean(810, 46, -40, .7) + bean(1060, 252, 10, .7))
 body.append(leaf(1300, 50, -30, .9) + f'<circle cx="1100" cy="58" r="5" fill="{ORANGE}" opacity=".6"/><circle cx="1290" cy="236" r="4" fill="#FF5A2E" opacity=".55"/>')
@@ -318,36 +350,36 @@ body.append(pill(Z[0] - D, "Espresso") + pill(Z[0] + D, "Cappuccino"))
 body.append(pill(Z[1] - D, "Jus d’orange") + pill(Z[1] + D, "Cocktail de fruits"))
 body.append(pill(Z[2] - D, "Glace napolitaine") + pill(Z[2] + D, "Crème blanche au chocolat", 184, 10.2))
 # ruban rétro bas + filet haut
-body.append(f'<rect y="286" width="{W}" height="4" fill="{ORANGE}"/><rect y="290" width="{W}" height="5" fill="{RED}"/><rect y="295" width="{W}" height="5" fill="{CHAR}"/>'
-            f'<rect width="{W}" height="4" fill="{RED}"/>')
+body.append(f'<rect y="286" width="{W}" height="3" fill="#fff"/><rect y="289" width="{W}" height="11" fill="{BLUE}"/>'
+            f'<rect width="{W}" height="5" fill="{BLUE}"/><rect y="5" width="{W}" height="2" fill="#fff"/>')
 
 # panneau logo (gauche)
 body.append(f'''
 <path d="M0,0 H346 L306,300 H0Z" fill="url(#gCharPanel)"/><path d="M0,0 H346 L306,300 H0Z" fill="url(#pDotsW)"/>
-<path d="M346,0 H360 L320,300 H306Z" fill="{RED}"/><path d="M366,0 H372 L332,300 H326Z" fill="{ORANGE}"/>
+<path d="M346,0 H356 L316,300 H306Z" fill="#fff"/><path d="M362,0 H370 L330,300 H322Z" fill="{BLUE_D}"/>
 <text x="150" y="150" text-anchor="middle" class="logo" font-size="150" fill="#fff" opacity=".12" transform="translate(4 4)">BB</text>
-<text x="150" y="150" text-anchor="middle" class="logo" font-size="150" fill="{RED}" stroke="#fff" stroke-width="2.2" paint-order="stroke">BB</text>
+<text x="150" y="150" text-anchor="middle" class="logo" font-size="150" fill="{RED}" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">BB</text>
 <text x="152" y="194" text-anchor="middle" class="p8" font-size="38" fill="#fff" letter-spacing="9">AFRIQUE</text>
-<rect x="40" y="210" width="224" height="2" fill="{RED}"/>
-<text x="152" y="234" text-anchor="middle" class="p6" font-size="12.5" fill="#E9E4DC" letter-spacing="2.2">BOULANGERIE · GLACIER</text>
-<text x="152" y="254" text-anchor="middle" class="p6" font-size="12.5" fill="#E9E4DC" letter-spacing="2.2">VIENNOISERIE · CAFÉ EXPRESS</text>
+<rect x="40" y="210" width="224" height="2" fill="#fff" opacity=".7"/>
+<text x="152" y="234" text-anchor="middle" class="p6" font-size="12.5" fill="#fff" letter-spacing="2.2">BOULANGERIE · GLACIER</text>
+<text x="152" y="254" text-anchor="middle" class="p6" font-size="12.5" fill="#fff" letter-spacing="2.2">VIENNOISERIE · CAFÉ EXPRESS</text>
 ''')
 
 # panneau contact (droite)
 cx = 2238
 body.append(f'''
 <path d="M2100,0 H{W} V300 H2060Z" fill="url(#gRedPanel)"/><path d="M2100,0 H{W} V300 H2060Z" fill="url(#pDotsW)"/>
-<path d="M2084,0 H2094 L2054,300 H2044Z" fill="{CHAR}"/><path d="M2072,0 H2078 L2038,300 H2032Z" fill="{ORANGE}"/>
+<path d="M2090,0 H2100 L2060,300 H2050Z" fill="#fff"/><path d="M2074,0 H2082 L2042,300 H2034Z" fill="{BLUE_D}"/>
 <text x="{cx}" y="58" text-anchor="middle" font-family="Pacifico" font-size="22" fill="#fff">Sur place ou à emporter</text>
 <g transform="translate({cx} 92)">
- <rect x="-74" y="-14" width="148" height="24" rx="12" fill="{CHAR}"/>
+ <rect x="-74" y="-14" width="148" height="24" rx="12" fill="{RED}"/>
  <path d="M-46,-7 c-2,0 -3,1 -3,3 c0,7 6,13 13,13 c2,0 3,-1 3,-3 v-3 l-4,-2 l-2,2 c-2,-1 -4,-3 -5,-5 l2,-2 l-2,-4z" fill="#fff" transform="translate(-19 0) scale(.9)"/>
  <text x="13" y="3.5" text-anchor="middle" class="p8" font-size="11.5" fill="#fff" letter-spacing="1.8">APPELEZ-NOUS</text>
 </g>
 <text x="{cx}" y="140" text-anchor="middle" class="p8" font-size="31" fill="#fff" letter-spacing=".5">07 09 93 96 04</text>
 <text x="{cx}" y="178" text-anchor="middle" class="p8" font-size="31" fill="#fff" letter-spacing=".5">05 06 33 38 10</text>
 <rect x="{cx-118}" y="202" width="236" height="44" rx="22" fill="#fff"/>
-<circle cx="{cx-92}" cy="224" r="15" fill="#1DC8F1"/>
+<circle cx="{cx-92}" cy="224" r="15" fill="{BLUE}"/>
 <path d="M{cx-100},224 l5,6 l11,-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="{cx-70}" y="220" class="p6" font-size="11" fill="{CHAR}" letter-spacing="1">PAIEMENT MOBILE</text>
 <text x="{cx-70}" y="238" class="p8" font-size="15" fill="{CHAR}">Wave accepté</text>
