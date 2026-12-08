@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2385 300" width="2385mm" height="300mm">
+<defs><style>
+ @font-face{font-family:"Titan One";src:url("../bb-afrique-banniere/fonts/TitanOne.ttf")}
+ @font-face{font-family:"Baloo 2";font-weight:600;src:url("../bb-afrique-banniere/fonts/Baloo2-600.ttf")}
+ .t{font-family:"Titan One";letter-spacing:2px}
+ .s{font-family:"Baloo 2";font-weight:600;fill:#A84A14}
+</style>
+<linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8561C"/><stop offset="1" stop-color="#94400F"/></linearGradient>
+<linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#A84A14" stop-opacity="0"/><stop offset=".15" stop-color="#A84A14"/><stop offset=".85" stop-color="#A84A14"/><stop offset="1" stop-color="#A84A14" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="2385" height="300" fill="#FFF2E2"/>
+<image href="produits/gauche.png" x="6.0" y="6.0" width="715.5" height="287.7"/>
+<image href="produits/droite.png" x="1767.9" y="6.0" width="608.2" height="287.7"/>
+<text x="1192" y="112" text-anchor="middle" class="t" font-size="64" fill="url(#gT)" id="titre">CAFÉ • JUS NATURELS • GLACES</text>
+<rect x="860" y="134" width="664" height="4.5" rx="2" fill="url(#gL)"/>
+<text x="1192" y="196" text-anchor="middle" class="s" font-size="44" id="s1">Espresso • Jus d’Orange • Cappuccino • Cocktail fruit</text>
+<text x="1192" y="244" text-anchor="middle" class="s" font-size="44">Crème blanche ou Chocolat</text>
+</svg>
